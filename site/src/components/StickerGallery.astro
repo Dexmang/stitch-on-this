@@ -1,0 +1,65 @@
+---
+const items = [
+  { bg: '#FF3CAC', accent: '#FFEC3E', text: "LET'S GO!!!", tilt: '3deg',  border: '#fff',    dash: false },
+  { bg: '#784BA0', accent: '#00FF9F', text: 'HYPE MODE',   tilt: '-2deg', border: '#00FF9F', dash: true  },
+  { bg: '#FFEC3E', accent: '#0f0f0f', text: 'NO CAP',      tilt: '4deg',  border: '#0f0f0f', dash: false },
+  { bg: '#2B86C5', accent: '#FFEC3E', text: 'SENDING IT',  tilt: '-3deg', border: '#FFEC3E', dash: true  },
+  { bg: '#FF6B35', accent: '#fff',    text: 'VIBES ONLY',  tilt: '2deg',  border: '#fff',    dash: false },
+  { bg: '#00FF9F', accent: '#0f0f0f', text: 'BIG W',       tilt: '-4deg', border: '#0f0f0f', dash: true  },
+  { bg: '#B14AED', accent: '#FFEC3E', text: 'SHEESH',      tilt: '3deg',  border: '#FFEC3E', dash: false },
+  { bg: '#FF3CAC', accent: '#fff',    text: 'FR FR',       tilt: '-2deg', border: '#fff',    dash: true  },
+  { bg: '#FFEC3E', accent: '#784BA0', text: 'TOP TIER',    tilt: '5deg',  border: '#784BA0', dash: false },
+];
+---
+
+<section class="gallery-section" aria-label="Example stickers">
+  <div class="container">
+    <div class="section-header text-center fade-in">
+      <h2>Get Inspired</h2>
+      <p>A few examples to get the juices flowing. Make yours below.</p>
+    </div>
+
+    <div class="gallery-grid">
+      {items.map((item) => (
+        <div
+          class="gallery-item fade-in"
+          style={`--tilt: ${item.tilt};`}
+          aria-label={`Example sticker: ${item.text}`}
+        >
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Background circle -->
+            <circle cx="100" cy="100" r="92" fill={item.bg} />
+
+            <!-- Border -->
+            {item.dash
+              ? <circle cx="100" cy="100" r="86" fill="none" stroke={item.border} stroke-width="6" stroke-dasharray="12 6" />
+              : <circle cx="100" cy="100" r="86" fill="none" stroke={item.border} stroke-width="8" />
+            }
+
+            <!-- Inner ring -->
+            <circle cx="100" cy="100" r="76" fill="none" stroke={item.border} stroke-width="2" opacity="0.3" />
+
+            <!-- Text -->
+            <text
+              x="100" y="108"
+              text-anchor="middle"
+              dominant-baseline="middle"
+              font-family="Bangers, Impact, serif"
+              font-size="26"
+              fill={item.accent}
+              stroke={item.bg}
+              stroke-width="4"
+              paint-order="stroke"
+            >{item.text}</text>
+
+            <!-- Corner sparkles -->
+            <text x="28"  y="42"  font-size="16" fill={item.border} opacity="0.75" text-anchor="middle">✦</text>
+            <text x="172" y="42"  font-size="16" fill={item.border} opacity="0.75" text-anchor="middle">✦</text>
+            <text x="28"  y="165" font-size="16" fill={item.border} opacity="0.75" text-anchor="middle">✦</text>
+            <text x="172" y="165" font-size="16" fill={item.border} opacity="0.75" text-anchor="middle">✦</text>
+          </svg>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

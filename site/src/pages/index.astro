@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickerStudio from '../components/StickerStudio.astro';
+import StickerGallery from '../components/StickerGallery.astro';
+---
+
+<Layout>
+
+  <!-- ══════════════════════ HERO ══════════════════════ -->
+  <section class="hero" aria-label="Hero">
+    <!-- Floating background sticker canvases -->
+    <canvas class="hero-float" id="hero-bg-1" width="200" height="200" aria-hidden="true"></canvas>
+    <canvas class="hero-float" id="hero-bg-2" width="200" height="200" aria-hidden="true"></canvas>
+    <canvas class="hero-float" id="hero-bg-3" width="200" height="200" aria-hidden="true"></canvas>
+
+    <div class="hero-inner">
+      <div class="hero-eyebrow fade-in">✦ 100% Free &nbsp;·&nbsp; No Signup &nbsp;·&nbsp; Instant Download</div>
+
+      <h1 class="fade-in fade-in-delay-1">
+        Stitch<br/><span class="accent">On This</span>
+      </h1>
+
+      <p class="hero-tagline fade-in fade-in-delay-2">
+        Type your shout-out. We'll stick it.
+      </p>
+      <p class="hero-sub fade-in fade-in-delay-3">
+        Custom stickers, no waiting, no BS.
+      </p>
+
+      <a href="#studio" class="btn-primary fade-in fade-in-delay-4">
+        Make My Sticker ⚡
+      </a>
+    </div>
+
+    <div class="hero-scroll-arrow" aria-hidden="true">↓</div>
+  </section>
+
+  <!-- ══════════════════ STICKER STUDIO ══════════════════ -->
+  <StickerStudio />
+
+  <!-- ════════════════════ GALLERY ════════════════════ -->
+  <StickerGallery />
+
+  <!-- ════════════════════ FOOTER ════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <p class="footer-tagline">Stick It. Share It. Repeat.</p>
+    <p class="footer-sub">Stitch On This &copy; 2026 &mdash; Made for the bold.</p>
+  </footer>
+
+</Layout>
